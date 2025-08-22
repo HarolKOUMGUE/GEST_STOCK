@@ -1,0 +1,406 @@
+/* =========================
+   Styles spécifiques commandes
+   ========================= */
+
+/* Formulaire vertical */
+.product-form-vertical {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  min-width: 260px;
+  max-width: 320px;
+  width: 100%;
+  background: #f5f6fa;
+  padding: 1.5rem 1.2rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  flex-shrink: 0;
+}
+
+.product-form-vertical label {
+  font-size: 1.07rem;
+  color: #0a2259;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.product-form-vertical input[type="text"],
+.product-form-vertical input[type="number"],
+.product-form-vertical input[type="date"] {
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  border: 1.5px solid #dbe2ef;
+  font-size: 1rem;
+  background: #f8fafc;
+  margin-bottom: 0.3rem;
+  transition: border 0.2s, box-shadow 0.2s;
+  outline: none;
+  color: #0a2259;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.product-form-vertical input:focus {
+  border: 1.5px solid #4fd18b;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(79,209,139,0.08);
+}
+
+.product-form-vertical button[type="submit"] {
+  margin-top: 1.2rem;
+  width: 100%;
+  background: linear-gradient(90deg, #4fd18b 0%, #2d8cf0 100%);
+  color: #fff;
+  border: none;
+  padding: 0.85rem 0;
+  border-radius: 8px;
+  font-size: 1.08rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(45,140,240,0.07);
+  letter-spacing: 0.03em;
+  transition: background 0.2s, transform 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+}
+
+.product-form-vertical button[type="submit"]:hover {
+  background: linear-gradient(90deg, #2d8cf0 0%, #4fd18b 100%);
+  transform: translateY(-2px) scale(1.03);
+}
+
+/* Style général pour les selects du formulaire */
+.product-form-vertical select {
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  border: 1.5px solid #dbe2ef;
+  font-size: 1rem;
+  background: #f8fafc;
+  color: #0a2259;
+  margin-bottom: 0.3rem;
+  transition: border 0.2s, box-shadow 0.2s;
+  outline: none;
+  width: 100%;
+  height: 44px;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,<svg width='16' height='16' fill='gray' xmlns='http://www.w3.org/2000/svg'><path d='M4 6l4 4 4-4'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 1.2em;
+}
+
+.product-form-vertical select:focus {
+  border: 1.5px solid #4fd18b;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(79,209,139,0.08);
+}
+
+/* Table des commandes */
+.product-table {
+  width: 90%;
+  border-collapse: collapse;
+  background: #fff;
+  font-size: 1em;
+  color: #0a2259;
+  box-shadow: 0 2px 12px rgba(10, 34, 89, 0.07);
+  border-radius: 10px;
+  overflow-x: auto;
+  margin-left: 10%;
+  max-height: 400px; /* Hauteur maximale avant défilement */
+  overflow-y: auto; /* Défilement vertical */
+  margin-left: 5%;
+}
+
+.product-table-wrapper {
+  overflow-x: auto; /* Scroll horizontal pour la table */
+  -webkit-overflow-scrolling: touch; /* Amélioration du scroll sur mobile */
+}
+
+.product-table th,
+.product-table td {
+  padding: 0.8rem 0.7rem;
+  text-align: left;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 1rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: top;
+}
+
+.product-table th {
+  background: #f5f6fa;
+  color: #0a2259;
+  font-weight: 600;
+}
+
+.product-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Boutons d'action */
+.product-table td > .edit,
+.product-table td > .delete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 40px;
+  width: 40px;
+  height: 40px;
+  margin-right: 0.5rem;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  padding: 0;
+}
+
+.edit i {
+  color: #0a2259;
+}
+
+.delete i {
+  color: #ff4d4f;
+}
+
+.edit {
+  background: #eafaf1;
+  border: none;
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+  box-shadow: 0 1px 4px rgba(79,209,139,0.07);
+}
+
+.edit:hover {
+  background: #4fd18b;
+  color: #fff;
+  transform: translateY(-2px) scale(1.08);
+}
+
+.edit:hover i {
+  color: #fff;
+}
+
+.delete {
+  background: #ffeaea;
+  border: none;
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+  box-shadow: 0 1px 4px rgba(255,77,79,0.07);
+}
+
+.delete:hover {
+  background: #ff4d4f;
+  color: #fff;
+  transform: translateY(-2px) scale(1.08);
+}
+
+.delete:hover i {
+  color: #fff;
+}
+
+/* Bouton annuler */
+.cancel-btn {
+  margin-top: 0.5rem;
+  width: 100%;
+  background: #ff4d4f;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.7rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  text-align: center;
+}
+
+.cancel-btn:hover {
+  background: #e63946;
+}
+
+/* Modal styles */
+.modal {
+  position: fixed;
+  z-index: 9999;
+  left: 0; top: 0;
+  width: 100vw; height: 100vh;
+  background: rgba(10,34,89,0.18);
+  display: flex; align-items: center; justify-content: center;
+}
+.modal-content {
+  background: #fff;
+  padding: 2rem 2.5rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 16px rgba(10,34,89,0.12);
+  text-align: center;
+  position: relative;
+  margin: auto;
+}
+.close {
+  position: absolute;
+  top: 1rem; right: 1.2rem;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #0a2259;
+}
+.close:hover {
+  color: #ff4d4f;
+}
+.modal-content button {
+  margin-top: 1.2rem;
+  padding: 0.7rem 2.2rem;
+  border-radius: 8px;
+  background: #4fd18b;
+  color: #fff;
+  border: none;
+  font-size: 1.08rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.modal-content button:hover {
+  background: #2d8cf0;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .main-header {
+    margin-left: 0;
+    padding: 1rem;
+  }
+  .container {
+    margin-left: 0;
+    margin-top: 1rem;
+    padding: 1rem;
+  }
+  .main-flex {
+    flex-direction: column;
+    width: 100%;
+    padding: 1rem;
+  }
+  .product-form-vertical {
+    flex: 0 0 100%;
+    margin-bottom: 1rem;
+    max-width: 100%;
+  }
+  .product-table-wrapper {
+    width: 100%;
+  }
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: -250px;
+    width: 250px;
+    height: 100%;
+    transition: left 0.3s ease;
+    z-index: 1000;
+  }
+  .sidebar.active {
+    left: 0;
+  }
+  .sidebar-menu {
+    flex-direction: column;
+  }
+  .sidebar-menu li {
+    padding: 0.7rem 1rem;
+  }
+  .toggle-btn {
+    display: block;
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    font-size: 1.5rem;
+    background: #4fd18b;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    z-index: 1001;
+  }
+}
+
+@media (max-width: 768px) {
+  .main-header-left {
+    margin-bottom: 0.5rem;
+  }
+  .main-header-right {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.5rem;
+  }
+  .header-search {
+    width: 100%;
+    max-width: 200px;
+  }
+  .product-form-vertical {
+    padding: 1rem;
+  }
+  .product-table th,
+  .product-table td {
+    padding: 0.6rem 0.5rem;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-header {
+    padding: 0.5rem;
+  }
+  .page-title {
+    font-size: 1.2rem;
+  }
+  .header-search {
+    max-width: 150px;
+  }
+  .product-form-vertical label {
+    font-size: 1rem;
+  }
+  .product-form-vertical input[type="text"],
+  .product-form-vertical input[type="number"],
+  .product-form-vertical input[type="date"],
+  .product-form-vertical select {
+    padding: 0.6rem 0.8rem;
+    font-size: 0.95rem;
+  }
+  .product-form-vertical button[type="submit"],
+  .cancel-btn {
+    padding: 0.7rem 0;
+    font-size: 1rem;
+  }
+  .product-table-wrapper {
+    display: block; /* Assure la visibilité */
+    width: 100%;
+    overflow-x: auto; /* Scroll horizontal */
+    -webkit-overflow-scrolling: touch; /* Meilleur scroll sur mobile */
+  }
+  .product-table th,
+  .product-table td {
+    font-size: 0.85rem;
+    padding: 0.4rem 0.3rem;
+    min-width: 80px; /* Minimum pour lisibilité */
+  }
+  .button-group {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .button-group button,
+  .button-group .cancel-btn {
+    width: 100%;
+  }
+  .modal-content {
+    width: 90vw;
+    padding: 1rem;
+    margin: auto;
+  }
+}
+
+/* Ajout du bouton toggle pour la sidebar */
+.toggle-btn {
+  display: none;
+}

@@ -1,0 +1,8 @@
+2025-08-14 11:02:36 - Session lors de la suppression: 
+2025-08-14 11:13:30 - Session lors de la suppression: Array
+(
+    [user_id] => 2
+    [username] => nono
+    [role] => admin
+)
+

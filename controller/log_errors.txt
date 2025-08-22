@@ -1,0 +1,2 @@
+2025-07-31 15:12:46 - Erreur log_error: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'gest_stock.historique_erreurs' doesn't exist
+2025-07-31 15:12:54 - Erreur log_error: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'gest_stock.historique_erreurs' doesn't exist

@@ -1,0 +1,386 @@
+body {
+    font-family: "Montserrat", Arial, sans-serif;
+    background: #f7f9fc;
+    margin: 0;
+    padding: 0;
+}
+
+h1,
+h2 {
+    color: #0a2259;
+}
+
+.stat {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #219150;
+    margin-bottom: 1.5rem;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-bottom: 2rem;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th,
+td {
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid #e0e6ed;
+    text-align: left;
+}
+
+th {
+    background: #0a2259;
+    color: #fff;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+section {
+    margin-bottom: 2.5rem;
+}
+
+.card-analyse {
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 4px 24px rgba(10, 34, 89, 0.07);
+    padding: 2rem 2.5rem;
+    margin-bottom: 2.5rem;
+    transition: transform 0.18s cubic-bezier(.4, 2, .6, 1), box-shadow 0.18s;
+    cursor: pointer;
+    display: inline-block;
+    min-width: 320px;
+}
+
+.card-analyse:hover {
+    transform: translateY(-8px) scale(1.04);
+    box-shadow: 0 8px 32px rgba(10, 34, 89, 0.13);
+    z-index: 2;
+}
+
+.card-analyse .stat {
+    font-size: 2.3rem;
+    font-weight: bold;
+    color: #219150;
+    margin-bottom: 0;
+    margin-top: 0.7rem;
+}
+
+/* Styles pour la barre latérale et l'en-tête */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 230px;
+    background: #0a2259;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+    transition: transform 0.3s ease;
+}
+
+.sidebar.open {
+    transform: translateX(0);
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    padding: 2rem 1.5rem 1rem 1.5rem;
+    font-size: 1.3rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.logo {
+    background: #fff;
+    color: #0a2259;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 10px;
+    font-size: 1.2rem;
+}
+
+.sidebar-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex: 1;
+}
+
+.sidebar-menu li {
+    padding: 1rem 1.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1rem;
+    border-left: 4px solid transparent;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.sidebar-menu li.active,
+.sidebar-menu li:hover {
+    background: #163a7d;
+    border-left: 4px solid #4fd18b;
+}
+
+.sidebar-footer {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid #163a7d;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.has-submenu {
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+}
+
+.has-submenu>.submenu {
+  /* je veux que le sous menu s'affiche a droit du menu principal */
+  position: absolute;
+  left: 100%;
+  display: none;
+  background-color: #0a2259;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(10, 34, 89, 0.1);
+  z-index: 1000;
+  left: 100%;
+  margin-top: -1px; /* pour aligner le sous-menu avec le menu principal */
+  min-width: 200px;
+  padding: 0;
+}
+
+.has-submenu.open>.submenu {
+  display: block;
+}
+
+.submenu a li {
+  padding: 10px 32px;
+  color: #fff;
+  font-size: 1em;
+  border-bottom: 1px solid #173c6b;
+  background: none;
+  white-space: nowrap;
+}
+
+.submenu a li.active,
+.submenu a li:hover {
+  background: #173c6b;
+  color: #fff;
+  border-radius: 10px;
+}
+
+.submenu-arrow {
+  margin-left: 8px;
+  font-size: 0.9em;
+  transition: transform 0.2s;
+}
+
+.has-submenu.open .submenu-arrow {
+  transform: rotate(180deg);
+}
+
+a {
+  color: white;
+  text-decoration: none;
+  text-underline-position: none;
+  font-family: "Montserrat", Arial, sans-serif;
+}
+
+.sidebar-footer {
+    width: 100%;
+    padding: 1rem;
+    border-top: 1px solid #173c6b;
+    background: #112b4d;
+    text-align: center;
+    box-sizing: border-box;
+    /* Inclut padding dans la largeur */
+}
+
+.sidebar-footer .logout-link {
+    color: #fff;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 100%;
+    /* Utilise toute la hauteur disponible */
+    line-height: 1.5rem;
+    /* Ajuste la hauteur de ligne pour centrer verticalement */
+}
+
+.main-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: fixed;
+    top: 0;
+    left: 220px;
+    right: 0;
+    /* z-index: 1000; Sous la sidebar mais au-dessus du contenu principal */
+}
+
+.menu-btn {
+    font-size: 1.5rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: none;
+}
+
+.main-header-left {
+    display: flex;
+    align-items: center;
+}
+
+.page-title {
+    font-size: 1.5rem;
+    color: #0a2259;
+    margin-left: 1rem;
+}
+
+.main-header-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.header-search {
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.user-name {
+    font-size: 1rem;
+    color: #0a2259;
+    cursor: pointer;
+}
+
+.main {
+    margin-left: 220px;
+    padding: 4rem 2rem 2rem;
+    min-height: calc(100vh - 60px);
+}
+
+section {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.chart-container {
+    position: relative;
+    height: 400px;
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+
+    .main-header,
+    .main {
+        margin-left: 0;
+        left: 0;
+        padding: 1rem;
+    }
+
+    .sidebar {
+        transform: translateX(-100%);
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .main {
+        margin-left: 0;
+        padding-top: 4rem;
+    }
+
+    .sidebar-menu {
+        flex-direction: column;
+    }
+
+    .sidebar-menu li {
+        padding: 1rem 1.5rem;
+        border-left: 4px solid transparent;
+    }
+
+    .sidebar-menu li.active,
+    .sidebar-menu li:hover {
+        border-left: 4px solid #4fd18b;
+    }
+
+    table {
+        min-width: 600px;
+        overflow-x: auto;
+        display: block;
+    }
+
+    .chart-container {
+        height: 300px;
+    }
+}
+
+@media (max-width: 600px) {
+    .main-header {
+        padding: 1rem 0.5rem;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .page-title {
+        margin-left: 0;
+        font-size: 1.3rem;
+    }
+
+    .main {
+        padding: 4rem 0.5rem 1rem;
+    }
+
+    .card-analyse {
+        min-width: 100%;
+        margin-bottom: 1.5rem;
+    }
+
+    table th,
+    table td {
+        font-size: 0.9rem;
+        padding: 0.5rem;
+    }
+
+    .chart-container {
+        height: 200px;
+    }
+}

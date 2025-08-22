@@ -1,0 +1,461 @@
+body {
+  margin: 0;
+  font-family: "Montserrat", Arial, sans-serif;
+  background: #f5f6fa;
+  color: #222;
+}
+
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 230px;
+  background: #0a2259;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+  transition: transform 0.3s ease;
+}
+
+.sidebar.open {
+  transform: translateX(0);
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  padding: 2rem 1.5rem 1rem 1.5rem;
+  font-size: 1.3rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.logo {
+  background: #fff;
+  color: #0a2259;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 10px;
+  font-size: 1.2rem;
+}
+
+.sidebar-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex: 1;
+}
+
+.sidebar-menu li {
+  padding: 1rem 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1rem;
+  border-left: 4px solid transparent;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.sidebar-menu li.active,
+.sidebar-menu li:hover {
+  background: #163a7d;
+  border-left: 4px solid #4fd18b;
+}
+
+.sidebar-footer {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid #163a7d;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.main {
+  margin-left: 230px;
+  padding: 0 2rem 2rem 2rem;
+  transition: margin-left 0.3s ease;
+}
+
+.main-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem 0 1.5rem 0;
+}
+
+.menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: #0a2259;
+  cursor: pointer;
+}
+
+.main-header h2 {
+  flex: 1;
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.search {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 1rem;
+  margin-right: 1rem;
+  max-width: 200px;
+}
+
+.user-dropdown {
+  background: #f5f6fa;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.dashboard-cards {
+  display: flex;
+  gap: 1.2rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+.dashboard-cards .card {
+  flex: 1 1 180px;
+  min-width: 180px;
+  max-width: 220px;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 4px 24px rgba(10, 34, 89, 0.07);
+  padding: 1.1rem 1.2rem;
+  transition: transform 0.18s cubic-bezier(.4, 2, .6, 1), box-shadow 0.18s;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.dashboard-cards .card:hover {
+  transform: translateY(-8px) scale(1.04);
+  box-shadow: 0 8px 32px rgba(10, 34, 89, 0.13);
+  z-index: 2;
+}
+
+.dashboard-cards .card>div:first-child {
+  color: #888;
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.dashboard-cards .card>div:nth-child(2) {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #0a2259;
+  margin-bottom: 0.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dashboard-cards .card-footer {
+  font-size: 1rem;
+  color: #219150;
+  margin-top: 0.5rem;
+}
+
+.dashboard-row {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.dashboard-table {
+  flex: 1 1 45%;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+  padding: 1.5rem 2rem;
+  min-width: 300px;
+}
+
+.dashboard-table h3 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+  color: #0a2259;
+  font-weight: 700;
+}
+
+.dashboard-table table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 0.5rem;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(10, 34, 89, 0.04);
+  margin-bottom: 1.5rem;
+  font-family: 'Montserrat', Arial, sans-serif;
+}
+
+.dashboard-table th {
+  background: #163a7d;
+  color: #fff;
+  font-weight: 600;
+  padding: 0.7rem 1rem;
+  border: none;
+  font-size: 1rem;
+  text-align: left;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+}
+
+.dashboard-table td {
+  padding: 0.7rem 1rem;
+  background: #f7f9fc;
+  color: #222;
+  font-size: 1rem;
+  border: none;
+  border-radius: 8px;
+}
+
+.dashboard-table tr {
+  transition: background 0.18s;
+}
+
+.dashboard-table tr:hover td {
+  background: #e6f0fa;
+}
+
+.table-mois {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 2rem;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+  overflow-x: auto;
+}
+
+.table-mois h3 {
+  margin: 0 0 1rem 1rem;
+  color: #162447;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.table-mois th,
+.table-mois td {
+  border: 1px solid #e0e0e0;
+  padding: 8px 14px;
+  text-align: right;
+  font-size: 1rem;
+}
+
+.table-mois th {
+  background: #163a7d;
+  color: #fff;
+  text-align: center;
+}
+
+.table-mois td:first-child,
+.table-mois th:first-child {
+  text-align: left;
+}
+
+.has-submenu {
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+}
+
+.has-submenu>.submenu {
+  /* je veux que le sous menu s'affiche a droit du menu principal */
+  position: absolute;
+  left: 100%;
+  display: none;
+  background-color: #0a2259;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(10, 34, 89, 0.1);
+  z-index: 1000;
+  left: 100%;
+  margin-top: -1px; /* pour aligner le sous-menu avec le menu principal */
+  min-width: 200px;
+  padding: 0;
+}
+
+.has-submenu.open>.submenu {
+  display: block;
+}
+
+.submenu a li {
+  padding: 10px 32px;
+  color: #fff;
+  font-size: 1em;
+  border-bottom: 1px solid #173c6b;
+  background: none;
+  white-space: nowrap;
+}
+
+.submenu a li.active,
+.submenu a li:hover {
+  background: #173c6b;
+  color: #fff;
+  border-radius: 10px;
+}
+
+.submenu-arrow {
+  margin-left: 8px;
+  font-size: 0.9em;
+  transition: transform 0.2s;
+}
+
+.has-submenu.open .submenu-arrow {
+  transform: rotate(180deg);
+}
+
+a {
+  color: white;
+  text-decoration: none;
+  text-underline-position: none;
+  font-family: "Montserrat", Arial, sans-serif;
+}
+
+.card-icon.green {
+  color: #4fd18b;
+}
+.card-icon.yellow {
+  color: #ffd600;
+}
+.card-icon.red {
+  color: #e74c3c;
+}
+.card-icon.blue {
+  color: #2196f3;
+}
+
+/* Responsive Design */
+
+/* Écrans larges (> 1200px) */
+@media (min-width: 1201px) {
+  .dashboard-row .dashboard-table {
+    flex: 1 1 48%;
+  }
+
+  .dashboard-cards .card {
+    max-width: 220px;
+  }
+}
+
+/* Tablettes (600px - 1200px) */
+@media (max-width: 1200px) {
+  .main {
+    margin-left: 0;
+    padding: 1rem;
+  }
+
+  .sidebar {
+    position: fixed;
+    width: 230px;
+    transform: translateX(-100%);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  .dashboard-cards {
+    gap: 1rem;
+  }
+
+  .dashboard-row {
+    gap: 1rem;
+  }
+
+  .dashboard-table {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .table-mois {
+    width: 100%;
+    overflow-x: auto;
+  }
+}
+
+/* Petits écrans (mobiles < 600px) */
+@media (max-width: 600px) {
+  .main {
+    margin-left: 0;
+    padding: 0.5rem;
+  }
+
+  .main-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 1rem 0.5rem;
+  }
+
+  .main-header h2 {
+    font-size: 1.3rem;
+    margin: 0;
+  }
+
+  .search {
+    width: 100%;
+    max-width: none;
+    margin-right: 0;
+  }
+
+  .user-dropdown {
+    width: 100%;
+    text-align: center;
+  }
+
+  .dashboard-cards {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .dashboard-cards .card {
+    min-width: 100%;
+    max-width: none;
+  }
+
+  .dashboard-row {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .dashboard-table {
+    padding: 1rem;
+  }
+
+  .table-mois {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .table-mois th,
+  .table-mois td {
+    font-size: 0.9rem;
+    padding: 6px 10px;
+  }
+}

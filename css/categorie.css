@@ -1,0 +1,407 @@
+body {
+    background: #f6f7fb;
+    font-family: 'Montserrat', sans-serif;
+    margin: 0;
+    padding: 0;
+    position: relative;
+    min-height: 100vh;
+}
+
+.main-header {
+    margin-left: 180px;
+    padding: 32px 0 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 900;
+}
+
+.main-header h1 {
+    font-size: 2em;
+    font-weight: 600;
+    margin: 0 0 0 32px;
+    color: #22223b;
+    margin-left: 15%;
+}
+
+.main-header-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-right: 32px;
+}
+
+.header-search {
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: 1px solid #e0e0e0;
+    font-size: 1em;
+    background: #fff;
+}
+
+.container {
+    margin-left: 180px;
+    margin-top: 32px;
+    display: flex;
+    justify-content: center;
+    position: relative;
+    z-index: 800;
+}
+
+.main-flex {
+    display: flex;
+    gap: 32px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+    padding: 32px 24px;
+    width: 80%;
+    max-width: 1200px;
+    min-height: 300px;
+}
+
+.left-panel, .right-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.left-panel {
+    flex: 0 0 340px;
+    margin-right: 24px;
+}
+
+.right-panel {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.categorie-table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+    display: block;
+}
+
+/* Formulaire vertical catégorie */
+.categorie-form-vertical {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    min-width: 260px;
+    max-width: 320px;
+    width: 100%;
+    background: #f5f6fa;
+    padding: 1.5rem 1.2rem;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    flex-shrink: 0;
+}
+
+.categorie-form-vertical label {
+    font-size: 1.07rem;
+    color: #0a2259;
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.categorie-form-vertical input[type="text"] {
+    padding: 0.7rem 1rem;
+    border-radius: 8px;
+    border: 1.5px solid #dbe2ef;
+    font-size: 1rem;
+    background: #f8fafc;
+    margin-bottom: 0.3rem;
+    transition: border 0.2s, box-shadow 0.2s;
+    outline: none;
+    color: #0a2259;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.categorie-form-vertical input:focus {
+    border: 1.5px solid #4fd18b;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(79,209,139,0.08);
+}
+
+.categorie-form-vertical button[type="submit"] {
+    margin-top: 1.2rem;
+    width: 100%;
+    background: linear-gradient(90deg, #4fd18b 0%, #2d8cf0 100%);
+    color: #fff;
+    border: none;
+    padding: 0.85rem 0;
+    border-radius: 8px;
+    font-size: 1.08rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(45,140,240,0.07);
+    letter-spacing: 0.03em;
+    transition: background 0.2s, transform 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+}
+
+.categorie-form-vertical button[type="submit"]:hover {
+    background: linear-gradient(90deg, #2d8cf0 0%, #4fd18b 100%);
+    transform: translateY(-2px) scale(1.03);
+}
+
+/* Bouton Annuler */
+.categorie-form-vertical .cancel-btn {
+  display: none; /* Caché par défaut */
+  margin-top: 0.5rem;
+  width: 100%;
+  background: #ff4d4f;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.7rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  text-align: center;
+}
+.categorie-form-vertical .cancel-btn.visible {
+  display: block; /* Affiché uniquement quand "visible" est ajouté */
+}
+.categorie-form-vertical .cancel-btn:hover {
+  background: #e63946;
+}
+
+/* Table catégorie */
+.categorie-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    table-layout: auto;
+    min-width: 300px;
+}
+
+.categorie-table th,
+.categorie-table td {
+    padding: 0.8rem 0.7rem;
+    text-align: left;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: top;
+}
+
+.categorie-table th {
+    background: #f5f6fa;
+    color: #0a2259;
+    font-weight: 600;
+}
+
+.categorie-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Boutons d'action */
+.categorie-table td > .edit,
+.categorie-table td > .delete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    min-height: 40px;
+    width: 40px;
+    height: 40px;
+    margin-right: 0.5rem;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    padding: 0;
+}
+
+.edit i {
+    color: #0a2259;
+}
+
+.delete i {
+    color: #ff4d4f;
+}
+
+.edit {
+    background: #eafaf1;
+    border: none;
+    transition: background 0.2s, color 0.2s, transform 0.15s;
+    box-shadow: 0 1px 4px rgba(79,209,139,0.07);
+}
+
+.edit:hover {
+    background: #4fd18b;
+    color: #fff;
+    transform: translateY(-2px) scale(1.08);
+}
+
+.edit:hover i {
+    color: #fff;
+}
+
+.delete {
+    background: #ffeaea;
+    border: none;
+    transition: background 0.2s, color 0.2s, transform 0.15s;
+    box-shadow: 0 1px 4px rgba(255,77,79,0.07);
+}
+
+.delete:hover {
+    background: #ff4d4f;
+    color: #fff;
+    transform: translateY(-2px) scale(1.08);
+}
+
+.delete:hover i {
+    color: #fff;
+}
+
+/* Alert Success */
+.alert-success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #b2f2bb;
+    padding: 12px 18px;
+    border-radius: 6px;
+    margin: 18px 0;
+    font-weight: 500;
+    text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .main-header {
+        margin-left: 0;
+        padding: 1rem;
+    }
+    .container {
+        margin-left: 0;
+        margin-top: 1rem;
+        padding: 1rem;
+    }
+    .main-flex {
+        flex-direction: column;
+        width: 100%;
+        padding: 1rem;
+    }
+    .left-panel {
+        flex: 0 0 100%;
+        margin-right: 0;
+        margin-bottom: 1rem;
+    }
+    .right-panel {
+        flex: 1 1 100%;
+    }
+    .categorie-table-wrapper {
+        width: 100%;
+    }
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: -250px;
+        width: 250px;
+        height: 100%;
+        transition: left 0.3s ease;
+        z-index: 1001;
+        background: #fff;
+        box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+    }
+    .sidebar.active {
+        left: 0;
+    }
+    .sidebar-menu {
+        flex-direction: column;
+    }
+    .sidebar-menu li {
+        padding: 0.7rem 1rem;
+    }
+    .toggle-btn {
+        display: block;
+        position: fixed;
+        top: 1rem;
+        left: 1rem;
+        font-size: 1.5rem;
+        background: #4fd18b;
+        color: #fff;
+        border: none;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        cursor: pointer;
+        z-index: 1002;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-header h1 {
+        font-size: 1.5rem;
+        margin-left: 0;
+    }
+    .main-header-right {
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 0.5rem;
+    }
+    .header-search {
+        width: 100%;
+        max-width: 200px;
+    }
+    .categorie-form-vertical {
+        padding: 1rem;
+        max-width: 100%;
+    }
+    .categorie-table th,
+    .categorie-table td {
+        padding: 0.6rem 0.5rem;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-header {
+        padding: 0.5rem;
+    }
+    .main-header h1 {
+        font-size: 1.2rem;
+    }
+    .header-search {
+        max-width: 150px;
+    }
+    .categorie-table-wrapper {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    .categorie-table th,
+    .categorie-table td {
+        font-size: 0.85rem;
+        padding: 0.4rem 0.3rem;
+        min-width: 80px;
+    }
+    .categorie-form-vertical input[type="text"] {
+        padding: 0.6rem 0.8rem;
+    }
+    .categorie-form-vertical button[type="submit"] {
+        padding: 0.7rem 0;
+        font-size: 1rem;
+    }
+}
+
+/* Ajout du bouton toggle pour la sidebar */
+.toggle-btn {
+    display: none;
+}

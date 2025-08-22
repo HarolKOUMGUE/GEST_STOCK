@@ -1,0 +1,158 @@
+body {
+    font-family: 'Montserrat', Arial, sans-serif;
+    background: #f6f8fb;
+    margin: 0;
+    padding: 0;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 220px;
+    height: 100vh;
+    background: #10244d;
+    color: #fff;
+    z-index: 100;
+    transition: transform 0.3s ease;
+}
+
+.container {
+    margin-left: 240px;
+    padding: 40px 30px 30px 30px;
+    transition: margin-left 0.3s ease;
+}
+
+h1 {
+    font-size: 2rem;
+    margin-bottom: 28px;
+    color: #222b45;
+    font-weight: 600;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+th, td {
+    padding: 12px 14px;
+    text-align: left;
+}
+
+th {
+    background: #e3e8f0;
+    color: #1f2b4a;
+    font-weight: 600;
+    border-bottom: 1px solid #dbe2ef;
+}
+
+tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+tr:hover {
+    background: #eaf1fb;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .container {
+        margin-left: 240px;
+        padding: 30px 20px;
+    }
+    table {
+        font-size: 0.95em;
+    }
+}
+
+@media (max-width: 900px) {
+    .sidebar {
+        position: fixed;
+        width: 220px;
+        transform: translateX(-100%);
+    }
+    .sidebar.active {
+        transform: translateX(0);
+    }
+    .container {
+        margin-left: 0;
+        padding: 15px 10px;
+    }
+    .main-header {
+        padding: 10px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .menu-btn {
+        display: block;
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        color: #10244d;
+        cursor: pointer;
+        margin-bottom: 10px;
+    }
+    .search, .user-dropdown {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+    table {
+        font-size: 0.9em;
+    }
+    th, td {
+        padding: 10px 12px;
+    }
+}
+
+@media (max-width: 600px) {
+    h1 {
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+    }
+    table {
+        font-size: 0.85em;
+    }
+    th, td {
+        padding: 8px 10px;
+        font-size: 0.8em;
+    }
+    .sidebar {
+        width: 200px;
+    }
+    .search {
+        padding: 8px;
+        font-size: 0.9em;
+    }
+}
+
+/* Styles pour le menu burger et header */
+.main-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.menu-btn {
+    display: none;
+}
+
+.search {
+    padding: 10px;
+    border: 1px solid #dbe2ef;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+.user-dropdown {
+    position: relative;
+}
+
+.user-name {
+    cursor: pointer;
+}

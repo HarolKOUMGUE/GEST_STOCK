@@ -1,0 +1,329 @@
+/* =========================
+   Styles spécifiques utilisateurs
+   ========================= */
+
+/* Formulaire vertical */
+.product-form-vertical {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  min-width: 260px;
+  max-width: 320px;
+  width: 100%;
+  background: #f5f6fa;
+  padding: 1.5rem 1.2rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  flex-shrink: 0;
+}
+
+.product-form-vertical label {
+  font-size: 1.07rem;
+  color: #0a2259;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.product-form-vertical input[type="text"],
+.product-form-vertical input[type="email"],
+.product-form-vertical input[type="password"],
+.product-form-vertical select {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  border: 1.5px solid #dbe2ef;
+  font-size: 1rem;
+  background: #f8fafc;
+  color: #0a2259;
+  margin-bottom: 1rem;
+  transition: border 0.2s, box-shadow 0.2s;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.product-form-vertical select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,<svg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M1 1L6 6L11 1' stroke='%2399A3BA' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 16px 12px;
+  padding-right: 2.5rem;
+}
+
+.product-form-vertical input:focus,
+.product-form-vertical select:focus {
+  border: 1.5px solid #4fd18b;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(79,209,139,0.08);
+}
+
+.product-form-vertical button[type="submit"] {
+  margin-top: 0.5rem;
+  width: 100%;
+  background: #4fd18b;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.7rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+}
+.product-form-vertical button[type="submit"]:hover {
+  background: #38b87c;
+}
+
+/* Bouton Annuler */
+.product-form-vertical .cancel-btn {
+  display: none; /* Caché par défaut */
+  margin-top: 0.5rem;
+  width: 100%;
+  background: #ff4d4f;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.7rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  text-align: center;
+}
+.product-form-vertical .cancel-btn.visible {
+  display: block; /* Affiché uniquement quand "visible" est ajouté */
+}
+.product-form-vertical .cancel-btn:hover {
+  background: #e63946;
+}
+
+/* Table des utilisateurs */
+.product-table {
+  flex: 1 1 0;
+  margin-top: 0;
+  margin-left: 0;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.product-table th,
+.product-table td {
+  padding: 0.8rem 0.7rem;
+  text-align: left;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 1rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: top;
+}
+
+.product-table th {
+  background: #f5f6fa;
+  color: #0a2259;
+  font-weight: 600;
+}
+
+.product-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Boutons d'action */
+.product-table td > .edit,
+.product-table td > .delete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 40px;
+  width: 40px;
+  height: 40px;
+  margin-right: 0.5rem;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  padding: 0;
+}
+
+.edit i {
+  color: #0a2259;
+}
+.delete i {
+  color: #ff4d4f;
+}
+
+.edit {
+  background: #eafaf1;
+  border: none;
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+  box-shadow: 0 1px 4px rgba(79,209,139,0.07);
+}
+.edit:hover {
+  background: #4fd18b;
+  color: #fff;
+  transform: translateY(-2px) scale(1.08);
+}
+.edit:hover i {
+  color: #fff;
+}
+
+.delete {
+  background: #ffeaea;
+  border: none;
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+  box-shadow: 0 1px 4px rgba(255,77,79,0.07);
+}
+.delete:hover {
+  background: #ff4d4f;
+  color: #fff;
+  transform: translateY(-2px) scale(1.08);
+}
+.delete:hover i {
+  color: #fff;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .container, .main-header, .main-flex {
+    max-width: 100vw !important;
+    margin-left: 0 !important;
+    padding: 1rem !important;
+    flex-direction: column !important;
+    gap: 1.5rem !important;
+  }
+  .sidebar {
+    position: static !important;
+    width: 100% !important;
+    flex-direction: row !important;
+    height: auto !important;
+    min-width: unset !important;
+    z-index: 10 !important;
+  }
+  .sidebar-menu {
+    flex-direction: row !important;
+    display: flex !important;
+    gap: 0.5rem !important;
+    padding: 0.5rem 0 !important;
+    overflow-x: auto !important;
+    flex-wrap: nowrap !important;
+  }
+  .sidebar-menu li {
+    padding: 0.7rem 1rem !important;
+    font-size: 0.98rem !important;
+    border-left: none !important;
+    border-bottom: 3px solid transparent !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  .sidebar-menu li.active,
+  .sidebar-menu li:hover {
+    background: #163a7d !important;
+    border-bottom: 3px solid #4fd18b !important;
+    border-left: none !important;
+  }
+  .sidebar-footer {
+    padding: 0.7rem 1rem !important;
+    border-top: none !important;
+    border-left: 1px solid #163a7d !important;
+    width: auto !important;
+  }
+  .product-form-vertical {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 1rem !important;
+  }
+  .product-table {
+    width: 100% !important;
+    min-width: 0 !important;
+    font-size: 0.95rem !important;
+  }
+  .product-table th,
+  .product-table td {
+    padding: 0.6rem 0.5rem !important;
+    font-size: 0.9rem !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .main-header, .main-header-left {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 1rem !important;
+    padding: 1rem 0.5rem !important;
+  }
+  .page-title, h2, h1 {
+    margin-left: 0 !important;
+    font-size: 1.2rem !important;
+  }
+  .container, .main-flex {
+    padding: 0.5rem !important;
+    max-width: 100vw !important;
+  }
+  .product-form-vertical {
+    padding: 1rem 0.5rem !important;
+    border-radius: 8px !important;
+    width: 100% !important;
+  }
+  .product-form-vertical label {
+    font-size: 1rem !important;
+  }
+  .product-form-vertical input[type="text"],
+  .product-form-vertical input[type="email"],
+  .product-form-vertical input[type="password"],
+  .product-form-vertical select {
+    padding: 0.6rem 0.8rem !important;
+    font-size: 0.95rem !important;
+  }
+  .product-form-vertical button[type="submit"],
+  .product-form-vertical .cancel-btn {
+    padding: 0.6rem 1rem !important;
+    font-size: 0.95rem !important;
+  }
+  .product-table {
+    font-size: 0.9rem !important;
+  }
+  .product-table th,
+  .product-table td {
+    padding: 0.5rem 0.3rem !important;
+    font-size: 0.85rem !important;
+  }
+  .sidebar {
+    flex-direction: column !important;
+    width: 100vw !important;
+    min-width: unset !important;
+    position: static !important;
+  }
+  .sidebar-menu {
+    flex-direction: row !important;
+    overflow-x: auto !important;
+    gap: 0.3rem !important;
+  }
+  .sidebar-menu li {
+    padding: 0.5rem 0.8rem !important;
+    font-size: 0.9rem !important;
+  }
+}
+
+/* Table responsive : scroll horizontal si besoin */
+.product-table, .categorie-table, .fournisseur-table, .facture-table, table {
+  width: 100%;
+  overflow-x: auto;
+  display: block;
+  max-width: 100%;
+}

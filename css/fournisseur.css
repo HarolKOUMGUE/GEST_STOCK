@@ -1,0 +1,340 @@
+body {
+    background: #f6f7fb;
+    font-family: 'Montserrat', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+
+.main-header {
+    margin-left: 180px;
+    padding: 32px 0 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.main-header h1 {
+    font-size: 2em;
+    font-weight: 600;
+    margin: 0 0 0 32px;
+    color: #0a2259;
+    margin-left: 20%;
+}
+
+.main-header-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-right: 32px;
+}
+
+.header-search {
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: 1px solid #e0e0e0;
+    font-size: 1em;
+    background: #fff;
+}
+
+.user-name {
+    font-weight: 600;
+    color: #0a2259;
+}
+
+.container {
+    margin-left: 180px;
+    margin-top: 32px;
+    display: flex;
+    justify-content: center;
+}
+
+.main-flex {
+    display: flex;
+    gap: 32px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
+    padding: 32px 24px;
+    width: 900px;
+    min-height: 400px;
+}
+
+.fournisseur-form-vertical {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 260px;
+    max-width: 260px;
+    background: #f6f7fb;
+    border-radius: 12px;
+    padding: 24px 18px;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.04);
+}
+
+.fournisseur-form-vertical label {
+    font-size: 1.07rem;
+    color: #0a2259;
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.fournisseur-form-vertical input {
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid #e0e0e0;
+    font-size: 1em;
+    margin-top: 4px;
+    background: #fff;
+}
+
+.fournisseur-form-vertical button {
+    margin-top: 16px;
+    padding: 10px 0;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #21b6a8, #3a86ff);
+    color: #fff;
+    font-weight: 600;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.fournisseur-form-vertical button:hover {
+    background: linear-gradient(90deg, #3a86ff, #21b6a8);
+}
+
+.fournisseur-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  font-size: 1em;
+  color: #0a2259;
+  box-shadow: 0 2px 12px rgba(10, 34, 89, 0.07);
+  border-radius: 10px;
+  overflow-x: auto;
+  margin-left: 10%;
+  max-height: 400px; /* Hauteur maximale avant défilement */
+  overflow-y: auto; /* Défilement vertical */
+  margin-left: 3%;
+    /* width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+    display: block;
+    overflow-x: auto;
+    max-width: 100%; */
+}
+
+.fournisseur-table th,
+.fournisseur-table td {
+    padding: 0.8rem 0.7rem;
+    text-align: left;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: top;
+}
+
+.fournisseur-table th {
+    background: #f6f7fb;
+    font-weight: 600;
+    color: #0a2259;
+}
+
+.fournisseur-table tr:last-child td {
+    border-bottom: none;
+}
+
+.fournisseur-table .edit,
+.fournisseur-table .delete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    min-height: 40px;
+    width: 40px;
+    height: 40px;
+    margin-right: 0.5rem;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    padding: 0;
+}
+
+.edit i {
+    color: #0a2259;
+}
+
+.delete i {
+    color: #ff4d4f;
+}
+
+.edit {
+    background: #eafaf1;
+    border: none;
+    transition: background 0.2s, color 0.2s, transform 0.15s;
+    box-shadow: 0 1px 4px rgba(79, 209, 139, 0.07);
+}
+
+.edit:hover {
+    background: #4fd18b;
+    color: #fff;
+    transform: translateY(-2px) scale(1.08);
+}
+
+.edit:hover i {
+    color: #fff;
+}
+
+.delete {
+    background: #ffeaea;
+    border: none;
+    transition: background 0.2s, color 0.2s, transform 0.15s;
+    box-shadow: 0 1px 4px rgba(255, 77, 79, 0.07);
+}
+
+.delete:hover {
+    background: #ff4d4f;
+    color: #fff;
+    transform: translateY(-2px) scale(1.08);
+}
+
+.delete:hover i {
+    color: #fff;
+}
+
+.fournisseur-table .delete {
+    color: #e63946;
+}
+
+
+/* Alert Success */
+.alert-success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #b2f2bb;
+    padding: 12px 18px;
+    border-radius: 6px;
+    margin: 18px 0;
+    font-weight: 500;
+    text-align: center;
+}
+
+@media (max-width: 1100px) {
+    .main-flex {
+        flex-direction: column;
+        align-items: center;
+        width: 98vw;
+    }
+
+    .fournisseur-table {
+        width: 98vw;
+    }
+
+    .container {
+        margin: auto
+    }
+}
+
+
+/* Responsive sidebar et layout général */
+/* Ajoute à la fin de chaque fichier CSS principal */
+@media (max-width: 1200px) {
+  .container, .main-header, .main-flex {
+    max-width: 100vw !important;
+    margin-left: 0 !important;
+    padding: 1rem !important;
+    flex-direction: column !important;
+    gap: 1.5rem !important;
+  }
+  .sidebar {
+    position: static !important;
+    width: 100% !important;
+    flex-direction: row !important;
+    height: auto !important;
+    min-width: unset !important;
+    z-index: 10 !important;
+  }
+  .sidebar-menu {
+    flex-direction: row !important;
+    display: flex !important;
+    gap: 0.5rem !important;
+    padding: 0.5rem 0 !important;
+    overflow-x: auto !important;
+  }
+  .sidebar-menu li {
+    padding: 0.7rem 1rem !important;
+    font-size: 0.98rem !important;
+    border-left: none !important;
+    border-bottom: 3px solid transparent !important;
+  }
+  .sidebar-menu li.active,
+  .sidebar-menu li:hover {
+    background: #163a7d !important;
+    border-bottom: 3px solid #4fd18b !important;
+    border-left: none !important;
+  }
+  .sidebar-footer {
+    padding: 0.7rem 1rem !important;
+    border-top: none !important;
+    border-left: 1px solid #163a7d !important;
+  }
+  .product-table, .categorie-table, .fournisseur-table, .facture-table, table {
+    width: 100% !important;
+    min-width: 600px !important;
+    overflow-x: auto !important;
+    display: block !important;
+    font-size: 0.95rem !important;
+  }
+}
+
+/* Pour les petits écrans */
+@media (max-width: 600px) {
+  .main-header, .main-header-left {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 1rem !important;
+    padding: 1rem 0.5rem !important;
+  }
+  .page-title, h2, h1 {
+    margin-left: 0 !important;
+    font-size: 1.3rem !important;
+  }
+  .container, form {
+    padding: 0.5rem !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    max-width: 100vw !important;
+  }
+  .product-form-vertical, .categorie-form-vertical, .fournisseur-form-vertical {
+    padding: 1rem 0.5rem !important;
+    border-radius: 8px !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+  .product-table th, .product-table td,
+  .categorie-table th, .categorie-table td,
+  .fournisseur-table th, .fournisseur-table td,
+  th, td {
+    font-size: 0.95rem !important;
+    padding: 0.5rem 0.4rem !important;
+  }
+  .sidebar {
+    flex-direction: column !important;
+    width: 100vw !important;
+    min-width: unset !important;
+    position: static !important;
+  }
+}
+
+/* Table responsive : scroll horizontal si besoin */
+.product-table, .categorie-table, .fournisseur-table, .facture-table, table {
+  width: 100%;
+  overflow-x: auto;
+  display: block;
+  max-width: 100%;
+}

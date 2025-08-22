@@ -1,0 +1,100 @@
+body {
+    background: #f7f9fc;
+    font-family: 'Montserrat', Arial, sans-serif;
+    margin: 0;
+}
+.dashboard-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 4px 24px #0002;
+    padding: 36px 28px 32px 28px;
+}
+h2 {
+    text-align: center;
+    color: #0a2259;
+    margin-bottom: 36px;
+    font-size: 2.1rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+form#report-filters {
+    margin-bottom: 36px;
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+form#report-filters label {
+    font-size: 1.08em;
+    color: #1e293b;
+    font-weight: 500;
+}
+form#report-filters input[type="month"] {
+    padding: 6px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #f8fafc;
+    font-size: 1em;
+    margin: 0 4px;
+}
+button {
+    background: linear-gradient(90deg, #16a34a, #2563eb);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 22px;
+    font-size: 1.08em;
+    cursor: pointer;
+    font-weight: 600;
+    box-shadow: 0 2px 8px #0001;
+    transition: background 0.2s, transform 0.1s;
+}
+button#btn-excel {
+    background: linear-gradient(90deg, #059669, #2563eb);
+    margin-left: 8px;
+}
+button:hover {
+    background: linear-gradient(90deg, #2563eb, #16a34a);
+    transform: translateY(-2px) scale(1.04);
+}
+.charts-row {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.chart-block {
+    flex: 1 1 320px;
+    background: #f8fafc;
+    border-radius: 14px;
+    padding: 24px 18px 18px 18px;
+    box-shadow: 0 2px 12px #0001;
+    min-width: 320px;
+    max-width: 370px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.chart-block h3 {
+    text-align: center;
+    color: #2563eb;
+    margin-bottom: 18px;
+    font-size: 1.18em;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+canvas {
+    width: 100% !important;
+    height: 260px !important;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px #0001;
+}
+@media (max-width: 1100px) {
+    .charts-row { flex-direction: column; align-items: center; }
+    .chart-block { min-width: 220px; max-width: 100%; }
+}

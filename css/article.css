@@ -1,0 +1,922 @@
+body {
+  font-family: 'Montserrat', Arial, sans-serif;
+  background: #f5f6fa;
+  margin: 0;
+  padding: 0;
+}
+
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 230px;
+  background: #0a2259;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  padding: 2rem 1.5rem 1rem 1.5rem;
+  font-size: 1.3rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.logo {
+  background: #fff;
+  color: #0a2259;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 10px;
+  font-size: 1.2rem;
+}
+
+.sidebar-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex: 1;
+}
+
+.sidebar-menu li {
+  padding: 1rem 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1rem;
+  border-left: 4px solid transparent;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.sidebar-menu li.active,
+.sidebar-menu li:hover {
+  background: #163a7d;
+  border-left: 4px solid #4fd18b;
+}
+
+.sidebar-footer {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid #163a7d;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 40px auto;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+  padding: 2rem 2.5rem;
+  margin-left: 250px;
+}
+
+.product-form {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.product-form input {
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  min-width: 150px;
+  background: #f5f6fa;
+}
+
+.product-form button {
+  background: #0a2259;
+  color: #fff;
+  border: none;
+  padding: 0.7rem 1.5rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.product-form button:hover {
+  background: #4fd18b;
+  color: #222;
+  transform: scale(1.07);
+}
+
+.product-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
+.product-table th,
+.product-table td {
+  padding: 0.8rem 0.7rem;
+  text-align: left;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 1rem;
+  white-space: nowrap;
+  /* Empêche le retour à la ligne */
+  overflow: hidden;
+  /* Cache le texte qui déborde */
+  text-overflow: ellipsis;
+  /* Ajoute "..." si le texte est trop long */
+  vertical-align: top;
+}
+
+.product-table th {
+  background: #f5f6fa;
+  color: #0a2259;
+  font-weight: 600;
+}
+
+.product-table tr:last-child td {
+  border-bottom: none;
+}
+
+.edit,
+.delete {
+  border: none;
+  border-radius: 6px;
+  padding: 0.4rem 1rem;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-right: 0.5rem;
+  transition: background 0.2s, color 0.2s;
+}
+
+.edit {
+  background: #eafaf1;
+  color: #0a2259;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 1.2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0;
+  margin-right: 0.5rem;
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+  box-shadow: 0 1px 4px rgba(79, 209, 139, 0.07);
+}
+
+.edit:hover {
+  background: #4fd18b;
+  color: #fff;
+  transform: translateY(-2px) scale(1.04);
+}
+
+.delete {
+  background: #ffeaea;
+  color: #ff4d4f;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 1.2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0;
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+  box-shadow: 0 1px 4px rgba(255, 77, 79, 0.07);
+}
+
+.delete:hover {
+  background: #ff4d4f;
+  color: #fff;
+  transform: translateY(-2px) scale(1.04);
+}
+
+.see-lots-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #eafaf1;
+  color: #0a2259 !important;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 1.2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0;
+  margin-right: 0.5rem;
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+  box-shadow: 0 1px 4px rgba(79, 209, 139, 0.07);
+  text-decoration: none;
+}
+
+.see-lots-btn:hover {
+  background: #4fd18b;
+  color: #fff !important;
+  transform: translateY(-2px) scale(1.04);
+}
+
+.see-lots-btn i {
+  color: inherit;
+}
+
+/* Champs de date dans le formulaire */
+.product-form input[type="date"] {
+  min-width: 170px;
+  background: #f5f6fa;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 0.7rem 1rem;
+  font-size: 1rem;
+  color: #0a2259;
+  transition: border 0.2s;
+}
+
+.product-form input[type="date"]:focus {
+  border: 1.5px solid #4fd18b;
+}
+
+.main-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f5f6fa;
+  padding: 1.2rem 2.5rem 1.2rem 250px;
+  border-bottom: 1px solid #e5eaf1;
+  position: relative;
+  z-index: 2;
+}
+
+.main-header-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.main-header .logo {
+  background: #fff;
+  color: #0a2259;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.main-header .brand {
+  color: #0a2259;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.page-title {
+  margin-left: 2.5rem;
+  font-size: 2rem;
+  font-weight: 600;
+  color: #222;
+}
+
+.main-header-right {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.header-search {
+  width: 200px;
+  padding: 0.5rem 1rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  background: #fff;
+  outline: none;
+  transition: border 0.2s;
+}
+
+.header-search:focus {
+  border: 1.5px solid #4fd18b;
+}
+
+.user-name {
+  font-weight: 700;
+  color: #222;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.main-flex {
+  display: flex;
+  gap: 2.5rem;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.product-form-vertical {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  min-width: 260px;
+  max-width: 320px;
+  /* Limite la largeur du formulaire */
+  width: 100%;
+  background: #f5f6fa;
+  padding: 1.5rem 1.2rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  flex-shrink: 0;
+  /* Empêche le formulaire de rétrécir */
+}
+
+.product-table {
+  flex: 1 1 0;
+  margin-top: 0;
+  margin-left: 0;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
+.product-form-vertical label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 1.07rem;
+  color: #0a2259;
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+  letter-spacing: 0.01em;
+}
+
+.product-form-vertical input[type="text"],
+.product-form-vertical input[type="number"],
+.product-form-vertical input[type="date"] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  border: 1.5px solid #dbe2ef;
+  font-size: 1rem;
+  background: #f8fafc;
+  margin-bottom: 0.3rem;
+  transition: border 0.2s, box-shadow 0.2s;
+  outline: none;
+  color: #0a2259;
+  box-shadow: 0 1px 2px rgba(10, 34, 89, 0.03);
+}
+
+.product-form-vertical select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  border: 1.5px solid #dbe2ef;
+  font-size: 1rem;
+  background: #f8fafc;
+  margin-bottom: 0.3rem;
+  transition: border 0.2s, box-shadow 0.2s;
+  outline: none;
+  color: #0a2259;
+  box-shadow: 0 1px 2px rgba(10, 34, 89, 0.03);
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+.product-form-vertical select:focus {
+  border: 1.5px solid #4fd18b;
+  background: #fff;
+}
+
+.product-form-vertical button[type="submit"] {
+  width: 100%;
+  margin-top: 1.2rem;
+  background: linear-gradient(90deg, #4fd18b 0%, #2d8cf0 100%);
+  color: #fff;
+  border: none;
+  padding: 0.85rem 0;
+  border-radius: 8px;
+  font-size: 1.08rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(45, 140, 240, 0.07);
+  letter-spacing: 0.03em;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.product-form-vertical button[type="submit"]:hover {
+  background: linear-gradient(90deg, #2d8cf0 0%, #4fd18b 100%);
+  transform: translateY(-2px) scale(1.03);
+  color: #fff;
+}
+
+.has-submenu {
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+}
+
+.has-submenu>.submenu {
+  /* je veux que le sous menu s'affiche a droit du menu principal */
+  position: absolute;
+  left: 100%;
+  display: none;
+  background-color: #0a2259;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(10, 34, 89, 0.1);
+  z-index: 1000;
+  left: 100%;
+  margin-top: -1px; /* pour aligner le sous-menu avec le menu principal */
+  min-width: 200px;
+  padding: 0;
+}
+
+.has-submenu.open>.submenu {
+  display: block;
+}
+
+.submenu a li {
+  padding: 10px 32px;
+  color: #fff;
+  font-size: 1em;
+  border-bottom: 1px solid #173c6b;
+  background: none;
+  white-space: nowrap;
+}
+
+.submenu a li.active,
+.submenu a li:hover {
+  background: #173c6b;
+  color: #fff;
+  border-radius: 10px;
+}
+
+.submenu-arrow {
+  margin-left: 8px;
+  font-size: 0.9em;
+  transition: transform 0.2s;
+}
+
+.has-submenu.open .submenu-arrow {
+  transform: rotate(180deg);
+}
+
+a {
+  color: white;
+  text-decoration: none;
+  text-underline-position: none;
+  font-family: "Montserrat", Arial, sans-serif;
+}
+
+
+@media (max-width: 900px) {
+  .sidebar {
+    position: static;
+    width: 100%;
+    flex-direction: row;
+    height: auto;
+    min-width: unset;
+    z-index: 10;
+  }
+
+  .sidebar-header {
+    flex-direction: row;
+    justify-content: flex-start;
+    padding: 1rem;
+  }
+
+  .sidebar-menu {
+    flex-direction: row;
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.5rem 0;
+    overflow-x: auto;
+  }
+
+  .sidebar-menu li {
+    padding: 0.7rem 1rem;
+    font-size: 0.98rem;
+    border-left: none;
+    border-bottom: 3px solid transparent;
+  }
+
+  .sidebar-menu li.active,
+  .sidebar-menu li:hover {
+    background: #163a7d;
+    border-bottom: 3px solid #4fd18b;
+    border-left: none;
+  }
+
+  .sidebar-footer {
+    padding: 0.7rem 1rem;
+    border-top: none;
+    border-left: 1px solid #163a7d;
+  }
+}
+
+/* Container et layout responsive */
+@media (max-width: 1200px) {
+
+  .container,
+  .main-header,
+  .main-flex {
+    max-width: 100vw !important;
+    margin-left: 0 !important;
+    padding: 1rem !important;
+    flex-direction: column !important;
+    gap: 1.5rem !important;
+  }
+
+  .sidebar {
+    position: static !important;
+    width: 100% !important;
+    flex-direction: row !important;
+    height: auto !important;
+    min-width: unset !important;
+    z-index: 10 !important;
+  }
+
+  .sidebar-menu {
+    flex-direction: row !important;
+    display: flex !important;
+    gap: 0.5rem !important;
+    padding: 0.5rem 0 !important;
+    overflow-x: auto !important;
+  }
+
+  .sidebar-menu li {
+    padding: 0.7rem 1rem !important;
+    font-size: 0.98rem !important;
+    border-left: none !important;
+    border-bottom: 3px solid transparent !important;
+  }
+
+  .sidebar-menu li.active,
+  .sidebar-menu li:hover {
+    background: #163a7d !important;
+    border-bottom: 3px solid #4fd18b !important;
+    border-left: none !important;
+  }
+
+  .sidebar-footer {
+    padding: 0.7rem 1rem !important;
+    border-top: none !important;
+    border-left: 1px solid #163a7d !important;
+  }
+
+  .product-table,
+  .categorie-table,
+  .fournisseur-table,
+  .facture-table,
+  table {
+    width: 100% !important;
+    min-width: 600px !important;
+    overflow-x: auto !important;
+    display: block !important;
+    font-size: 0.95rem !important;
+  }
+}
+
+/* Pour les petits écrans */
+@media (max-width: 600px) {
+
+  .main-header,
+  .main-header-left {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 1rem !important;
+    padding: 1rem 0.5rem !important;
+  }
+
+  .page-title,
+  h2,
+  h1 {
+    margin-left: 0 !important;
+    font-size: 1.3rem !important;
+  }
+
+  .container,
+  form {
+    padding: 0.5rem !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    max-width: 100vw !important;
+  }
+
+  .product-form-vertical,
+  .categorie-form-vertical,
+  .fournisseur-form-vertical {
+    padding: 1rem 0.5rem !important;
+    border-radius: 8px !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  .product-table th,
+  .product-table td,
+  .categorie-table th,
+  .categorie-table td,
+  .fournisseur-table th,
+  .fournisseur-table td,
+  th,
+  td {
+    font-size: 0.95rem !important;
+    padding: 0.5rem 0.4rem !important;
+  }
+
+  .sidebar {
+    flex-direction: column !important;
+    width: 100vw !important;
+    min-width: unset !important;
+    position: static !important;
+  }
+}
+
+/* Table responsive : scroll horizontal si besoin */
+.product-table,
+.categorie-table,
+.fournisseur-table,
+.facture-table,
+table {
+  width: 100%;
+  overflow-x: auto;
+  display: block;
+  max-width: 100%;
+}
+
+/* Style pour la colonne Actions */
+.product-table td {
+  vertical-align: middle;
+}
+
+/* Conteneur pour aligner les boutons horizontalement */
+.product-table td>.edit,
+.product-table td>.delete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 40px;
+  width: 40px;
+  height: 40px;
+  margin-right: 0.5rem;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  padding: 0;
+}
+
+.edit i {
+  color: #0a2259;
+}
+
+.delete i {
+  color: #ff4d4f;
+}
+
+.edit {
+  background: #eafaf1;
+  border: none;
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+  box-shadow: 0 1px 4px rgba(79, 209, 139, 0.07);
+}
+
+.edit:hover {
+  background: #4fd18b;
+  color: #fff;
+  transform: translateY(-2px) scale(1.08);
+}
+
+.edit:hover i {
+  color: #fff;
+}
+
+.delete {
+  background: #ffeaea;
+  border: none;
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+  box-shadow: 0 1px 4px rgba(255, 77, 79, 0.07);
+}
+
+.delete:hover {
+  background: #ff4d4f;
+  color: #fff;
+  transform: translateY(-2px) scale(1.08);
+}
+
+.delete:hover i {
+  color: #fff;
+}
+
+a {
+  color: white;
+  text-decoration: none;
+  text-underline-position: none;
+  font-family: 'Montserrat', Arial, sans-serif;
+}
+
+.expired-label {
+  color: #e63946;
+  background: #ffeaea;
+  border: 1px solid #e63946;
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 0.95em;
+  margin-left: 8px;
+  font-weight: 600;
+}
+
+.styled-add-lot {
+  background: linear-gradient(90deg, #4f8cff 0%, #38e6c5 100%);
+  color: #fff;
+  border: none;
+  padding: 7px 18px;
+  border-radius: 5px;
+  font-weight: 600;
+  margin-top: 10px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.styled-add-lot:hover {
+  background: linear-gradient(90deg, #38e6c5 0%, #4f8cff 100%);
+}
+
+.styled-remove-lot {
+  background: #ff4d4f;
+  color: #fff;
+  border: none;
+  padding: 5px 12px;
+  border-radius: 5px;
+  font-weight: 600;
+  margin-left: 10px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.styled-remove-lot:hover {
+  background: #d9363e;
+}
+
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.4);
+  justify-content: center;
+  align-items: center;
+  display: flex;
+}
+
+.modal-content {
+  background-color: #fff;
+  padding: 20px;
+  border: 1px solid #888;
+  width: 80%;
+  max-width: 500px;
+  text-align: center;
+  border-radius: 5px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  position: relative;
+  animation: slideIn 0.3s ease-out;
+}
+
+.close {
+  color: #aaa;
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.close:hover,
+.close:focus {
+  color: #000;
+  text-decoration: none;
+}
+
+#okSuccessBtn,
+#okSuccessEditBtn {
+  background: #4fd18b;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 15px;
+}
+
+#okSuccessBtn:hover,
+#okSuccessEditBtn:hover {
+  background: #38b87c;
+}
+
+/* Animation pour le modal */
+@keyframes slideIn {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+
+/* Styles existants pour .lot-fields et .remove-lot-btn */
+.lot-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.lot-fields label {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.lot-fields input {
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.button-group {
+    text-align: center; /* Centre les boutons horizontalement */
+    margin-top: 10px; /* Espacement au-dessus du bouton */
+}
+
+.remove-lot-btn {
+    background: #ff4444;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    width: 150px; /* Largeur fixe pour un alignement uniforme */
+    display: inline-block; /* Assure un bon alignement */
+}
+
+.remove-lot-btn:hover {
+    background: #cc0000;
+}
+
+/* Style pour le bouton "Ajouter un lot" */
+.add-lot-btn {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 10px;
+    transition: background-color 0.3s;
+    display: block; /* Centre le bouton sur une nouvelle ligne */
+    margin-left: auto;
+    margin-right: auto; /* Centre horizontalement */
+}
+
+.add-lot-btn:hover {
+    background-color: #45a049;
+}
+
+/* Style pour le bouton "Annuler" */
+.btn-cancel {
+    display: inline-block; /* Assure un bon alignement */
+    text-align: center;
+    width: 150px; /* Largeur fixe pour un alignement uniforme avec "Supprimer ce lot" */
+}
+
+/* Autres styles existants restent inchangés */
+
